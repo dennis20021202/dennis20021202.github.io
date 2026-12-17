@@ -7,8 +7,8 @@ statusLabel: 已上線
 color: "#5BE49B"
 stack: [TypeScript, Dart, AWS]
 link:
-  label: "[網站連結]"
-  href: "#"
+  label: "creaturequarter.com"
+  href: "https://creaturequarter.com"
 art: marketplace
 order: 1
 commits:

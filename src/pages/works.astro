@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import WorkArt from '../components/WorkArt.astro';
+import { contactEmail, linkedin } from '../data/pricing';
 
 const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
 const tools = [
@@ -144,6 +145,7 @@ const tools = [
             <a href="/hire" class="btn-g">Open a pull request ↗</a>
             <a href="https://github.com/dennis20021202" class="btn-o mono">git clone github.com/dennis20021202</a>
           </div>
+          <p class="mono dim contact"><a href={`mailto:${contactEmail}`}>{contactEmail}</a> · <a href={linkedin}>LinkedIn</a></p>
         </div>
       </div>
     </div>
@@ -231,6 +233,8 @@ const tools = [
   .btn-g { padding: 16px 26px; background: var(--g); color: var(--bg); border-radius: 12px; font-weight: 700; text-decoration: none; }
   .btn-o { padding: 16px 22px; border: 1.5px solid #2a3550; border-radius: 12px; font-size: 14px; text-decoration: none; }
   .btn-o:hover { border-color: var(--g); }
+  .contact { margin: 20px 0 0; font-size: 13px; }
+  .contact a { color: inherit; }
   footer { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding: 24px 0 96px; border-top: 1px solid #1a2133; font-size: 13px; color: var(--dim); }
   .hud { display: none; }
 

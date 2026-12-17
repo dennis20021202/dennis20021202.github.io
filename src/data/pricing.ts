@@ -19,4 +19,5 @@ export const pricing = {
   ],
 };
 
-export const contactEmail = '[YOUR EMAIL]';
+export const contactEmail = 'dennis911202@gmail.com';
+export const linkedin = 'https://www.linkedin.com/in/dennis911202';

@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
-import { contactEmail } from '../data/pricing';
+import { contactEmail, linkedin } from '../data/pricing';
 
 const projects = [
   {
     title: 'Creature Quarter',
     meta: '2026 · 全端 · 已上線',
-    body: '特殊寵物交易平台，網頁版和 App 一手包辦，共用同一套 /v1 API。約半年從零做到上線，已有真實使用者。',
+    body: '特殊寵物交易平台（creaturequarter.com），網頁版和 App 一手包辦，共用同一套 /v1 API。約半年從零做到上線，已有真實使用者。',
     stack: ['TypeScript', 'Dart', 'AWS'],
   },
   {
@@ -45,6 +45,7 @@ const skills = [
         <button type="button" class="btn3d blue" data-print>存成 PDF ↓</button>
         <a href={`mailto:${contactEmail}`} class="btn3d">{contactEmail}</a>
         <a href="https://github.com/dennis20021202" class="btn3d lime">GitHub ↗</a>
+        <a href={linkedin} class="btn3d">LinkedIn ↗</a>
       </div>
     </section>
 
@@ -56,8 +57,8 @@ const skills = [
             <div class="line" aria-hidden="true"></div>
             <div class="node" aria-hidden="true"></div>
             <p class="mono when">2026 – 現在</p>
-            <h3>軟體工程師 · [公司名稱]</h3>
-            <p class="body">[這份工作負責的內容，兩三句就好]</p>
+            <h3>系統工程師 · 長泓膠業股份有限公司</h3>
+            <p class="body">開發與維護公司內部 ERP 系統的相關功能。</p>
           </div>
         </section>
 
@@ -98,12 +99,12 @@ const skills = [
         </section>
         <section class="a-up" style="animation-delay:.25s">
           <h2>學歷</h2>
-          <p class="strong">[學校名稱]</p>
-          <p class="when">[科系] · [畢業年份]</p>
+          <p class="strong">銘傳大學</p>
+          <p class="when">資訊管理學系 · 學士</p>
         </section>
         <section class="a-up" style="animation-delay:.35s">
           <h2>語言</h2>
-          <p class="body">中文（母語）<br />英文（[程度]）</p>
+          <p class="body">中文（母語）<br />英文（可在當地生活溝通）</p>
         </section>
         <a href="/hire" class="btn3d lime no-print a-up" style="animation-delay:.45s;align-self:flex-start">想找我接案？ →</a>
       </aside>
