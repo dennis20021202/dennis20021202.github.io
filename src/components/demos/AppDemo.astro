@@ -1,0 +1,128 @@
+---
+/** Template demo: mobile app with its landing page. All content is sample content. */
+const trips = [
+  { place: '花蓮', days: '3 天 2 夜', c: '#4FB3A9' },
+  { place: '京都', days: '5 天 4 夜', c: '#FF8A6B' },
+  { place: '台南', days: '2 天 1 夜', c: '#F2C14E' },
+];
+---
+
+<div class="app">
+  <nav class="nav">
+    <span class="logo"><span class="mark">✈</span> 旅記 TripNote</span>
+    <a href="#get" class="get">下載 App</a>
+  </nav>
+
+  <section class="hero">
+    <div class="copy">
+      <p class="k">iOS · Android</p>
+      <h1>每一趟旅行，<br />都留下一本日記。</h1>
+      <p class="lead">行程、照片、花費和心得，放進同一個地方。出發前規劃，回來後回味。</p>
+      <div id="get" class="stores">
+        <a href="#" class="store"><span class="small">Download on the</span>App Store</a>
+        <a href="#" class="store"><span class="small">GET IT ON</span>Google Play</a>
+      </div>
+    </div>
+
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1">
+        <div class="notch"></div>
+        <div class="scr">
+          <p class="t">我的旅程</p>
+          {
+            trips.map((t) => (
+              <div class="trip" style={`background:${t.c}`}>
+                <b>{t.place}</b>
+                <span>{t.days}</span>
+              </div>
+            ))
+          }
+          <div class="fab">＋</div>
+        </div>
+      </div>
+      <div class="phone p2">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="map"><span class="pin" style="left:30%;top:40%"></span><span class="pin" style="left:62%;top:28%"></span><span class="pin" style="left:50%;top:66%"></span><div class="route"></div></div>
+          <p class="t">京都 · 第 2 天</p>
+          <div class="stop"><span class="time">09:00</span>清水寺</div>
+          <div class="stop"><span class="time">12:30</span>錦市場午餐</div>
+          <div class="stop"><span class="time">15:00</span>鴨川散步</div>
+        </div>
+      </div>
+      <div class="phone p3">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="avatar"></div>
+          <p class="t c">小旅人</p>
+          <div class="stats"><div><b>12</b><span>趟旅程</span></div><div><b>4</b><span>個國家</span></div></div>
+          <div class="badge">本月走了 18 公里</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feats">
+    <div class="f"><span class="ic" style="background:#4FB3A9">①</span><h3>行程規劃</h3><p>拖拉就能排好每天的景點，順路自動排序。</p></div>
+    <div class="f"><span class="ic" style="background:#FF8A6B">②</span><h3>一起編輯</h3><p>旅伴可以同時加景點、分攤花費。</p></div>
+    <div class="f"><span class="ic" style="background:#F2C14E">③</span><h3>離線也能看</h3><p>沒網路的山上，行程和地圖一樣打得開。</p></div>
+  </section>
+  <footer class="foot">© 旅記 TripNote · 示範網站</footer>
+</div>
+
+<style>
+  .app { container-type: inline-size; background: #13203a; color: #f4f1ea; font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif; overflow: hidden; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 5%; }
+  .logo { font-weight: 700; font-size: 20px; display: flex; gap: 10px; align-items: center; }
+  .mark { width: 36px; height: 36px; border-radius: 10px; background: #ff8a6b; color: #13203a; display: inline-flex; align-items: center; justify-content: center; }
+  .get { padding: 10px 20px; border-radius: 999px; background: #f4f1ea; color: #13203a; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: center; padding: 40px 5% 80px; }
+  .k { margin: 0; font-family: var(--font-mono); font-size: 13px; color: #ff8a6b; }
+  h1 { margin: 16px 0 0; font-size: clamp(40px, 5.4cqw, 68px); line-height: 1.12; font-weight: 900; }
+  .lead { margin: 22px 0 0; max-width: 460px; font-size: 18px; line-height: 1.75; color: #c7cbd8; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .store { display: flex; flex-direction: column; padding: 10px 20px; border: 1.5px solid #f4f1ea; border-radius: 12px; color: inherit; text-decoration: none; font-weight: 700; font-size: 17px; }
+  .small { font-size: 10px; font-weight: 500; letter-spacing: 1px; }
+  .phones { position: relative; height: 560px; }
+  .phone { position: absolute; width: 230px; height: 470px; background: #0b1222; border-radius: 38px; padding: 10px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); }
+  .p1 { left: 0; top: 60px; rotate: -8deg; }
+  .p2 { left: 31%; top: 0; z-index: 2; }
+  .p3 { right: 0; top: 70px; rotate: 8deg; }
+  .notch { position: absolute; left: 50%; top: 18px; width: 70px; height: 18px; margin-left: -35px; background: #0b1222; border-radius: 10px; z-index: 2; }
+  .scr { position: relative; height: 100%; background: #f4f1ea; color: #13203a; border-radius: 30px; padding: 46px 14px 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .t { margin: 0; font-weight: 900; font-size: 18px; }
+  .t.c { text-align: center; }
+  .trip { border-radius: 16px; padding: 16px; height: 78px; display: flex; flex-direction: column; justify-content: flex-end; color: #13203a; }
+  .trip b { font-size: 18px; }
+  .trip span { font-size: 12px; }
+  .fab { position: absolute; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; background: #13203a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .map { position: relative; height: 170px; border-radius: 16px; background: #dfe9e4; background-image: linear-gradient(#cbdad3 2px, transparent 2px), linear-gradient(90deg, #cbdad3 2px, transparent 2px); background-size: 26px 26px; }
+  .pin { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: #ff8a6b; rotate: -45deg; border: 2px solid #13203a; }
+  .route { position: absolute; left: 32%; top: 36%; width: 34%; height: 34%; border: 3px dashed #13203a; border-radius: 40%; opacity: 0.5; }
+  .stop { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: #fff; border-radius: 12px; font-size: 14px; font-weight: 700; }
+  .time { font-family: var(--font-mono); font-size: 11px; color: #4fb3a9; }
+  .avatar { width: 84px; height: 84px; margin: 6px auto 0; border-radius: 50%; background: #f2c14e; border: 4px solid #13203a; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stats div { background: #fff; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; }
+  .stats b { font-size: 24px; }
+  .stats span { font-size: 11px; color: #667; }
+  .badge { padding: 12px; border-radius: 12px; background: #13203a; color: #f4f1ea; font-size: 13px; text-align: center; }
+  .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0 5% 90px; }
+  .f { padding: 28px; border-radius: 20px; background: #1b2b4b; }
+  .ic { display: inline-flex; width: 40px; height: 40px; border-radius: 12px; align-items: center; justify-content: center; color: #13203a; font-weight: 700; }
+  .f h3 { margin: 16px 0 0; font-size: 22px; }
+  .f p { margin: 8px 0 0; color: #c7cbd8; line-height: 1.7; }
+  .foot { padding: 24px 5%; font-size: 13px; color: #8c93a8; border-top: 1px solid #1f2e4e; }
+  @keyframes float { 50% { translate: 0 -12px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .p1 { animation: float 5s ease-in-out infinite; }
+    .p2 { animation: float 5s ease-in-out -1.6s infinite; }
+    .p3 { animation: float 5s ease-in-out -3.2s infinite; }
+  }
+  @container (max-width: 760px) {
+    .hero, .feats { grid-template-columns: 1fr; }
+    .phones { height: 500px; }
+    .p1, .p3 { display: none; }
+    .p2 { left: 50%; margin-left: -115px; }
+  }
+</style>

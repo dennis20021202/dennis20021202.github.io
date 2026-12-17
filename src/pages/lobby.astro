@@ -1,0 +1,371 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="大廳">
+  <div class="lobby">
+    <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
+
+    <header class="hud mono">
+      <a href="/" class="btn3d small">← 入口</a>
+      <div class="lv">
+        <span class="badge">LV.1</span><span>軟體工程師</span>
+        <span class="xp" aria-hidden="true"><span></span></span><span class="xp-label">XP</span>
+      </div>
+      <span class="spacer"></span>
+    </header>
+
+    <main class="stage">
+      <a href="/about" class="hb tl" aria-label="關於我">
+        <div class="float a-bob" style="animation-delay:-.4s">
+          <div class="obj l head">
+            <div class="face"></div>
+            <div class="hair"></div>
+            <div class="eye" style="left:56px"></div>
+            <div class="eye" style="left:100px"></div>
+            <div class="smile"></div>
+            <div class="cheek" style="left:36px"></div>
+            <div class="cheek" style="left:116px"></div>
+          </div>
+        </div>
+        <div class="shadow" aria-hidden="true"></div>
+        <span class="plate"><span class="arrow">↖</span><b>關於我</b><span class="en">ABOUT</span></span>
+      </a>
+
+      <a href="/hire" class="hb tr" aria-label="接案與估價">
+        <div class="float a-bob" style="animation-delay:-1.2s">
+          <div class="obj r case">
+            <div class="handle"></div>
+            <div class="body"></div>
+            <div class="belt"></div>
+            <div class="clasp"></div>
+            <div class="tag mono">NT$</div>
+          </div>
+        </div>
+        <div class="shadow" aria-hidden="true"></div>
+        <span class="plate"><b>接案</b><span class="en">HIRE ME</span><span class="arrow">↗</span></span>
+      </a>
+
+      <div class="c">
+        <div class="emblem">
+          <svg class="a-spin ring" viewBox="0 0 300 300" aria-hidden="true">
+            <defs><path id="hubring" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"></path></defs>
+            <text font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="4" fill="#0F0F10">
+              <textPath href="#hubring">CHOOSE YOUR PATH ✦ 選一個方向 ✦ CHOOSE YOUR PATH ✦ 選一個方向 ✦</textPath>
+            </text>
+          </svg>
+          <div class="core">
+            <span class="mono small-l">LOBBY</span>
+            <span class="core-name">趙德穎</span>
+            <span class="mono core-en">Dennis Chao</span>
+          </div>
+        </div>
+        <p class="hint">四個角落各通往一個地方。<br />滑過去看看，點下去就出發。</p>
+      </div>
+
+      <a href="/resume" class="hb bl" aria-label="履歷">
+        <div class="float a-bob" style="animation-delay:-2s">
+          <div class="obj l papers">
+            <div class="sheet s3"></div>
+            <div class="sheet s2"></div>
+            <div class="sheet s1">
+              <div class="pic"></div>
+              <div class="ln" style="width:80%;background:var(--ink)"></div>
+              <div class="ln"></div>
+              <div class="ln" style="width:90%"></div>
+              <div class="ln" style="width:70%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="shadow" aria-hidden="true"></div>
+        <span class="plate"><span class="arrow">↙</span><b>履歷</b><span class="en">RESUME</span></span>
+      </a>
+
+      <a href="/works" class="hb br" aria-label="作品">
+        <div class="float a-bob" style="animation-delay:-2.6s">
+          <div class="obj r cube-wrap">
+            <div class="cube">
+              <div class="f front mono">&lt;/&gt;</div>
+              <div class="f right mono">git</div>
+              <div class="f back mono">CQ</div>
+              <div class="f left mono">AI</div>
+              <div class="f top"></div>
+              <div class="f bottom"></div>
+            </div>
+          </div>
+        </div>
+        <div class="shadow" aria-hidden="true"></div>
+        <span class="plate"><b>作品</b><span class="en">WORKS</span><span class="arrow">↘</span></span>
+      </a>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .lobby {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .floor-wrap {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    bottom: 0;
+    height: 48%;
+    perspective: 520px;
+    perspective-origin: 50% 0;
+    pointer-events: none;
+  }
+  .floor {
+    position: absolute;
+    inset: 0 0 -40% 0;
+    transform: rotateX(62deg);
+    transform-origin: 50% 0;
+    background-image: linear-gradient(var(--blue) 2px, transparent 2px),
+      linear-gradient(90deg, var(--blue) 2px, transparent 2px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+  }
+  .hud {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px clamp(16px, 3vw, 40px);
+    font-size: 14px;
+  }
+  .lv {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge {
+    padding: 6px 10px;
+    background: var(--ink);
+    color: var(--lime);
+    border-radius: 8px;
+  }
+  .xp {
+    width: 160px;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .xp span {
+    display: block;
+    width: 38%;
+    height: 100%;
+    background: var(--blue);
+  }
+  .xp-label {
+    color: var(--muted-2);
+  }
+  .spacer {
+    width: 104px;
+  }
+  .stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    padding: 0 clamp(16px, 3vw, 40px) 32px;
+  }
+  .c {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .tl { grid-column: 1; grid-row: 1; }
+  .tr { grid-column: 3; grid-row: 1; }
+  .bl { grid-column: 1; grid-row: 2; }
+  .br { grid-column: 3; grid-row: 2; }
+  @media (max-width: 760px) {
+    .stage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .c { grid-column: 1 / 3; grid-row: 1; }
+    .tl, .bl { grid-column: 1; grid-row: auto; }
+    .tr, .br { grid-column: 2; grid-row: auto; }
+    .spacer, .xp, .xp-label { display: none; }
+    .emblem { transform: scale(0.8); }
+    .hb { gap: 10px; padding: 8px 0; }
+    .float { zoom: 0.68; }
+    .shadow { width: 80px; }
+    .plate { padding: 10px 12px; gap: 6px; }
+    .plate b { font-size: 18px; }
+    .plate .en { display: none; }
+  }
+
+  .emblem {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring {
+    position: absolute;
+    inset: 0;
+    width: 300px;
+    height: 300px;
+  }
+  .core {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 0 var(--blue);
+  }
+  .small-l { font-size: 12px; color: var(--lime); }
+  .core-name { margin-top: 6px; font-size: 40px; font-weight: 900; }
+  .core-en { font-size: 13px; color: #a3a3ab; }
+  .hint {
+    margin: 28px 0 0;
+    max-width: 320px;
+    padding: 10px 18px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* Corner buttons */
+  .hb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 28px;
+  }
+  .bl .plate, .br .plate { order: 3; }
+  .obj {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .shadow {
+    width: 120px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(15, 15, 16, 0.18);
+    margin-top: -8px;
+    transition: transform 0.35s, opacity 0.35s;
+  }
+  .plate {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 12px 20px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 0 6px 0 var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .plate b { font-size: 22px; font-weight: 900; }
+  .en { font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); }
+  .arrow { font-family: var(--font-mono); font-size: 14px; color: var(--blue); }
+  .hb:hover .shadow, .hb:focus-visible .shadow { transform: scale(0.6); opacity: 0.5; }
+  .hb:hover .plate, .hb:focus-visible .plate {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--ink);
+    background: var(--lime);
+  }
+  .hb:hover .obj.l, .hb:focus-visible .obj.l { transform: translate(-12px, -20px) rotate(-12deg); }
+  .hb:hover .obj.r, .hb:focus-visible .obj.r { transform: translate(12px, -20px) rotate(12deg); }
+  @keyframes swl {
+    from { transform: translate(-6px, -18px) rotate(-6deg); }
+    to { transform: translate(-20px, -24px) rotate(-16deg); }
+  }
+  @keyframes swr {
+    from { transform: translate(6px, -18px) rotate(6deg); }
+    to { transform: translate(20px, -24px) rotate(16deg); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hb:hover .obj.l { animation: swl 0.8s ease-in-out infinite alternate; }
+    .hb:hover .obj.r { animation: swr 0.8s ease-in-out infinite alternate; }
+    .cube { animation: cube 9s linear infinite; }
+  }
+
+  /* Head */
+  .head > div { position: absolute; }
+  .face {
+    left: 10px; top: 14px; width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fbe7cf, #e8be92 70%);
+    border: 4px solid var(--ink);
+    box-shadow: inset -14px -16px 0 rgba(15, 15, 16, 0.08), 8px 10px 0 var(--ink);
+  }
+  .hair { left: 10px; top: 14px; width: 150px; height: 70px; border-radius: 75px 75px 18px 30px; background: var(--ink); }
+  .eye { top: 92px; width: 14px; height: 18px; border-radius: 50%; background: var(--ink); }
+  .smile { left: 66px; top: 112px; width: 38px; height: 18px; border-bottom: 4px solid var(--ink); border-radius: 0 0 30px 30px; }
+  .cheek { top: 112px; width: 18px; height: 10px; border-radius: 50%; background: var(--orange); opacity: 0.7; }
+
+  /* Briefcase */
+  .case { width: 190px; }
+  .case > div { position: absolute; }
+  .handle { left: 62px; top: 10px; width: 66px; height: 40px; border: 5px solid var(--ink); border-bottom: none; border-radius: 18px 18px 0 0; }
+  .body {
+    left: 10px; top: 42px; width: 170px; height: 116px; background: var(--blue);
+    border: 4px solid var(--ink); border-radius: 20px;
+    box-shadow: 10px 10px 0 var(--ink), inset 0 -14px 0 rgba(15, 15, 16, 0.15);
+  }
+  .belt { left: 10px; top: 88px; width: 170px; height: 6px; background: var(--ink); }
+  .clasp { left: 80px; top: 78px; width: 30px; height: 26px; background: var(--lime); border: 4px solid var(--ink); border-radius: 6px; }
+  .tag { left: 132px; top: 0; padding: 4px 10px; background: var(--orange); border: 3px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; rotate: 14deg; }
+
+  /* Papers */
+  .sheet { position: absolute; width: 116px; height: 146px; border: 4px solid var(--ink); border-radius: 12px; }
+  .s3 { left: 30px; top: 18px; background: var(--lime); rotate: 10deg; }
+  .s2 { left: 22px; top: 12px; background: var(--orange); rotate: -6deg; }
+  .s1 { left: 26px; top: 8px; background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .pic { width: 30px; height: 30px; border-radius: 8px; background: var(--blue); }
+  .ln { height: 6px; width: 100%; border-radius: 4px; background: var(--line); }
+
+  /* Cube */
+  .cube-wrap { display: flex; align-items: center; justify-content: center; perspective: 700px; }
+  .cube { position: relative; width: 104px; height: 104px; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(35deg); }
+  @keyframes cube { to { transform: rotateX(-22deg) rotateY(395deg); } }
+  .f {
+    position: absolute; inset: 0; border: 4px solid var(--ink);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px;
+  }
+  .front { background: var(--lime); transform: translateZ(52px); font-size: 28px; }
+  .right { background: var(--blue); color: #fff; transform: rotateY(90deg) translateZ(52px); }
+  .back { background: var(--orange); transform: rotateY(180deg) translateZ(52px); }
+  .left { background: #fff; transform: rotateY(-90deg) translateZ(52px); }
+  .top { background: var(--ink); transform: rotateX(90deg) translateZ(52px); }
+  .bottom { background: var(--ink); transform: rotateX(-90deg) translateZ(52px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .floor { animation: floor 1.4s linear infinite; }
+  }
+  @keyframes floor { to { background-position: 0 60px; } }
+</style>

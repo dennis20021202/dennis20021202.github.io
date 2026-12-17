@@ -1,0 +1,61 @@
+---
+/** Small drawn illustration at the top of a work card. */
+interface Props {
+  art: 'marketplace' | 'hub' | 'none';
+  color: string;
+}
+const { art, color } = Astro.props;
+---
+
+{
+  art === 'marketplace' && (
+    <div class="art market" aria-hidden="true">
+      <div class="browser">
+        {['#A9C29A', '#E7C9A0', '#9DB8B2', '#C7B8A2', '#A9C29A', '#E7C9A0'].map((c) => <div style={`background:${c}`} />)}
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="img" />
+          <div class="ln" />
+          <div class="cta" style={`background:${color}`} />
+        </div>
+      </div>
+    </div>
+  )
+}
+{
+  art === 'hub' && (
+    <div class="art hub mono" aria-hidden="true">
+      <div class="orbit" />
+      <div class="core" style={`background:${color}`}>AIChannel</div>
+      <span style="left:calc(50% - 40px);top:22px">projects</span>
+      <span style="left:calc(50% + 110px);top:104px">decisions</span>
+      <span style="left:calc(50% - 200px);top:104px;background:#5BE49B">AWS cost</span>
+      <span style="left:calc(50% - 110px);top:186px">inbox</span>
+      <span style="left:calc(50% + 60px);top:186px">docs</span>
+    </div>
+  )
+}
+{art === 'none' && <div class="art" style={`background:${color}`} aria-hidden="true" />}
+
+<style>
+  .art { position: relative; height: 240px; overflow: hidden; }
+  .market { background: #12261d; }
+  .browser {
+    position: absolute; left: 8%; top: 18%; width: 62%; height: 100%; background: #f4f3ee; border-radius: 12px;
+    padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-content: start;
+  }
+  .browser div { height: 70px; border-radius: 8px; }
+  .phone { position: absolute; right: 9%; top: 12%; width: 22%; height: 110%; background: #0a0e1a; border-radius: 22px; padding: 8px; }
+  .screen { height: 100%; background: #f4f3ee; border-radius: 15px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .img { height: 46%; border-radius: 9px; background: #9db8b2; }
+  .ln { height: 8px; width: 70%; border-radius: 4px; background: #d4d1ca; }
+  .cta { height: 26px; margin-top: auto; border-radius: 8px; }
+  .hub { background: #121633; font-size: 12px; }
+  .orbit { position: absolute; left: 50%; top: 50%; width: 300px; height: 190px; margin: -95px 0 0 -150px; border: 1.5px dashed #3a3f86; border-radius: 50%; }
+  .core {
+    position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
+    color: #0a0e1a; display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  .hub span { position: absolute; padding: 6px 10px; background: #e8e6e1; color: #0a0e1a; border-radius: 999px; }
+</style>

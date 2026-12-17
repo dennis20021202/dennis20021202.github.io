@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import TopBar from '../components/TopBar.astro';
+import Puppet from '../components/Puppet.astro';
+
+const captions = [
+  { act: '第一幕', text: '一個剛出社會的軟體工程師，抱著筆電上台了。' },
+  { act: '第二幕', text: '他花了半年，替特殊寵物做了一個交易平台：Creature Quarter。' },
+  { act: '第三幕', text: '一個人忙不過來，他找了一群 AI 同事，還替它們蓋了間辦公室：AIChannel。' },
+  { act: '終幕', text: '故事還沒寫完。下一幕，也許就是跟你一起做的作品。' },
+];
+---
+
+<Base title="關於我 · 紙偶劇場">
+  <div class="wrap page">
+    <TopBar label="紙偶劇場 · 關於趙德穎" />
+
+    <div class="theatre" data-theatre>
+      <div class="box" data-box>
+        <div class="spot" aria-hidden="true"></div>
+
+        <section class="scene on" data-scene aria-label="第一幕">
+          <Puppet pose="laptop" left="50%" />
+        </section>
+
+        <section class="scene" data-scene aria-label="第二幕">
+          <Puppet pose="point" left="30%" />
+          <div class="prop rise" style="left:calc(50% - 40px);width:300px;height:320px;animation-delay:.25s">
+            <div class="a-wobble inner" style="animation-delay:-1s">
+              <div style="left:146px;top:190px;width:8px;height:140px;background:#7a5230;border-radius:4px"></div>
+              <div style="left:20px;top:40px;width:260px;height:170px;background:rgba(200,245,96,.18);border:4px solid #efede8;border-radius:14px"></div>
+              <div style="left:24px;top:166px;width:252px;height:40px;background:#e7c9a0;border-radius:0 0 10px 10px"></div>
+              <div style="left:92px;top:118px;width:100px;height:40px;background:var(--orange);border:3px solid var(--ink);border-radius:50%"></div>
+              <div style="left:176px;top:106px;width:44px;height:36px;background:var(--orange);border:3px solid var(--ink);border-radius:50% 60% 50% 50%"></div>
+              <div style="left:202px;top:116px;width:7px;height:7px;border-radius:50%;background:var(--ink)"></div>
+              <div style="left:40px;top:108px;width:64px;height:40px;border:6px solid var(--ink);border-right:none;border-bottom:none;border-radius:40px 0 0 0;rotate:-20deg"></div>
+              <div style="left:106px;top:150px;width:10px;height:18px;background:var(--ink);border-radius:4px;rotate:20deg"></div>
+              <div style="left:162px;top:150px;width:10px;height:18px;background:var(--ink);border-radius:4px;rotate:-20deg"></div>
+              <div class="mono" style="left:70px;top:0;padding:6px 14px;background:#fff;border:3px solid var(--ink);border-radius:10px;font-size:14px;font-weight:700">Creature Quarter</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene" data-scene aria-label="第三幕">
+          <Puppet pose="cheer" left="50%" />
+          {
+            [
+              { left: 'calc(50% - 330px)', ant: 'var(--orange)', eye: 'var(--blue)', body: 'var(--lime)', d: 0.2 },
+              { left: 'calc(50% + 200px)', ant: 'var(--lime)', eye: 'var(--orange)', body: 'var(--violet)', d: 0.35 },
+              { left: 'calc(50% + 340px)', ant: 'var(--blue)', eye: 'var(--ink)', body: '#fff', d: 0.5 },
+            ].map((b) => (
+              <div class="prop rise" style={`left:${b.left};width:110px;height:300px;animation-delay:${b.d}s`}>
+                <div class="a-wobble inner" style={`animation-delay:${-b.d * 3}s`}>
+                  <div style="left:51px;top:130px;width:8px;height:180px;background:#7a5230;border-radius:4px" />
+                  <div style="left:52px;top:0;width:6px;height:26px;background:var(--ink)" />
+                  <div style={`left:46px;top:-8px;width:18px;height:18px;border-radius:50%;background:${b.ant};border:3px solid var(--ink)`} />
+                  <div style="left:15px;top:24px;width:80px;height:70px;background:#fff;border:3px solid var(--ink);border-radius:14px" />
+                  <div style={`left:32px;top:48px;width:14px;height:14px;border-radius:4px;background:${b.eye}`} />
+                  <div style={`left:64px;top:48px;width:14px;height:14px;border-radius:4px;background:${b.eye}`} />
+                  <div style={`left:25px;top:96px;width:60px;height:50px;background:${b.body};border:3px solid var(--ink);border-radius:10px`} />
+                </div>
+              </div>
+            ))
+          }
+          <div class="sign mono rise">AIChannel</div>
+        </section>
+
+        <section class="scene" data-scene aria-label="終幕">
+          <Puppet pose="wave" left="calc(50% - 110px)" />
+          <div class="prop rise" style="left:calc(50% - 10px);width:300px;height:400px;animation-delay:.3s">
+            <div class="inner sway">
+              <div style="left:146px;top:150px;width:8px;height:260px;background:#7a5230;border-radius:4px"></div>
+              <div class="board">
+                <span class="board-big">下一幕？</span><span class="mono">等你一起寫</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="floorboard" aria-hidden="true"></div>
+        <div class="curtain cl" aria-hidden="true"></div>
+        <div class="curtain cr" aria-hidden="true"></div>
+        <div class="valance mono" aria-hidden="true">✦ 趙德穎的紙偶劇場 ✦</div>
+      </div>
+    </div>
+
+    <div class="panel card">
+      <div class="cap" aria-live="polite">
+        {
+          captions.map((c, i) => (
+            <div class:list={['caption', { on: i === 0 }]} data-caption>
+              <p class="eyebrow">{c.act}</p>
+              <p class="text">{c.text}</p>
+            </div>
+          ))
+        }
+        <div class="dots">
+          {captions.map((c, i) => <button type="button" class="dot" data-dot={i} aria-label={c.act}><span /></button>)}
+        </div>
+      </div>
+      <div class="ctrl">
+        <button type="button" class="btn3d" data-prev>← 上一幕</button>
+        <button type="button" class="btn3d blue" data-next>下一幕 →</button>
+        <a href="/resume" class="btn3d" data-end hidden>看履歷</a>
+        <a href="/hire" class="btn3d lime" data-end hidden>找我接案 →</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-bottom: 40px; }
+  .theatre {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: calc(560px * var(--s, 1));
+    border: 4px solid var(--ink);
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--ink-2);
+  }
+  .box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1100px;
+    height: 560px;
+    transform-origin: 0 0;
+    scale: var(--s, 1);
+  }
+  .box :global(.inner > div) { position: absolute; }
+  .spot { position: absolute; left: 230px; top: 40px; width: 640px; height: 640px; border-radius: 50%; background: rgba(255, 236, 190, 0.1); }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+  .prop { position: absolute; bottom: 30px; }
+  .inner { position: relative; width: 100%; height: 100%; }
+  .sign {
+    position: absolute; left: calc(50% - 90px); top: 64px; padding: 10px 20px;
+    background: var(--blue); color: #fff; border: 3px solid var(--ink); border-radius: 14px;
+    font-size: 18px; font-weight: 700; animation-delay: 0.6s;
+  }
+  .board {
+    left: 10px; top: 20px; width: 280px; height: 140px; background: #e7c9a0;
+    border: 4px solid var(--ink); border-radius: 16px; rotate: -4deg;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .board-big { font-size: 44px; font-weight: 900; }
+  .floorboard { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #b97a3e; border-top: 4px solid var(--ink); }
+  .curtain { position: absolute; top: 0; bottom: 0; width: 120px; border: 0 solid var(--ink); }
+  .cl { left: 0; border-right-width: 4px; border-radius: 0 0 60px 0; background: repeating-linear-gradient(90deg, var(--blue) 0 22px, var(--blue-2) 22px 34px); }
+  .cr { right: 0; border-left-width: 4px; border-radius: 0 0 0 60px; background: repeating-linear-gradient(90deg, var(--blue-2) 0 12px, var(--blue) 12px 34px); }
+  .valance {
+    position: absolute; left: 0; right: 0; top: 0; height: 46px; background: var(--orange);
+    border-bottom: 4px solid var(--ink); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; letter-spacing: 4px;
+  }
+  .panel {
+    max-width: 1100px;
+    margin: 20px auto 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+    justify-content: space-between; padding: 24px 28px; border-radius: 22px; box-shadow: 0 8px 0 var(--ink);
+  }
+  .cap { flex: 1 1 480px; min-width: 0; }
+  .caption { display: none; }
+  .caption.on { display: block; }
+  .text { margin: 8px 0 0; font-size: 22px; font-weight: 700; line-height: 1.5; }
+  .dots { display: flex; gap: 4px; margin-top: 12px; }
+  .dot { width: 44px; height: 44px; padding: 0; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .dot span { width: 28px; height: 8px; border-radius: 4px; background: var(--line); }
+  .dot[aria-current='step'] span { background: var(--blue); }
+  .ctrl { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ctrl [hidden] { display: none; }
+
+  @keyframes rise { from { transform: translateY(300px); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes sway { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .box :global(.rise) { animation: rise 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+    .caption.on { animation: fade 0.6s ease-out both; }
+    .sway { animation: sway 5s ease-in-out infinite; transform-origin: 50% 100%; }
+  }
+</style>
+
+<script>
+  function initTheatre() {
+    const theatre = document.querySelector<HTMLElement>('[data-theatre]');
+    if (!theatre) return;
+    const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+    const caps = [...document.querySelectorAll<HTMLElement>('[data-caption]')];
+    const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const prev = document.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = document.querySelector<HTMLButtonElement>('[data-next]')!;
+    const ends = [...document.querySelectorAll<HTMLElement>('[data-end]')];
+    let i = 0;
+
+    const show = (n: number) => {
+      i = Math.max(0, Math.min(scenes.length - 1, n));
+      scenes.forEach((s, k) => s.classList.toggle('on', k === i));
+      caps.forEach((c, k) => c.classList.toggle('on', k === i));
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')));
+      prev.hidden = i === 0;
+      next.hidden = i === scenes.length - 1;
+      ends.forEach((e) => (e.hidden = i !== scenes.length - 1));
+    };
+
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('astro:before-swap', () => document.removeEventListener('keydown', onKey), { once: true });
+
+    // The stage is drawn at 1100px wide and scaled to fit the screen.
+    const fit = () => theatre.style.setProperty('--s', String(Math.min(1, theatre.clientWidth / 1100)));
+    new ResizeObserver(fit).observe(theatre);
+    fit();
+    show(0);
+  }
+  document.addEventListener('astro:page-load', initTheatre);
+</script>

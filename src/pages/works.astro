@@ -1,0 +1,276 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkArt from '../components/WorkArt.astro';
+import { contactEmail, linkedin } from '../data/pricing';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const tools = [
+  ['TypeScript', '#E8E6E1'],
+  ['Dart', '#5BE49B'],
+  ['Swift', '#FF8A5B'],
+  ['AWS', '#F5C451'],
+  ['MCP', '#8F96FF'],
+];
+---
+
+<Base title="作品" bg="#0A0E1A" description="用 git log 的方式，一個 commit 一個 commit 看趙德穎做過的東西。">
+  <div class="gl">
+    <div class="hud mono" aria-hidden="true">
+      <span>Receiving objects:</span>
+      <span class="bar"><span></span></span>
+      <span class="on">on branch main</span>
+    </div>
+
+    <header class="top mono">
+      <div class="left">
+        <a href="/lobby" class="back">← 大廳</a>
+        <span><span class="g">●</span> dennis-chao/portfolio</span>
+      </div>
+      <nav aria-label="分支">
+        {works.map((w) => <a href={`#${w.id}`}>{w.data.branch}</a>)}
+        <a href="#head">HEAD</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <p class="cmd mono">
+        <span class="typed"><span class="g">$</span> git log --graph --author="趙德穎"</span><span class="a-blink g" aria-hidden="true">▍</span>
+      </p>
+      <h1>
+        <span class="zh">趙德穎</span>
+        <span class="en mono">Dennis Chao</span>
+      </h1>
+      <p class="lede">這個頁面是一份 <code class="mono g">git log</code>。<br />往下捲，就是一個 commit 一個 commit，讀我做過的東西。</p>
+      <p class="mono hint">↓ scroll to checkout</p>
+    </section>
+
+    <div class="graph">
+      <div class="row" style="min-height:340px">
+        <div class="rail"><div class="draw"></div><div class="pop dot hollow"></div></div>
+        <div class="R rv pad">
+          <p class="mono y">commit a1f3c09 <span class="tagy">tag: 2026</span></p>
+          <h2>init: 成為軟體工程師</h2>
+          <p class="body">剛出社會，在台灣。喜歡一個人把產品從第一行程式扛到上線：前端、後端、App、雲端，甚至硬體。</p>
+        </div>
+      </div>
+
+      {
+        works.map((w, i) => {
+          const side = i % 2 === 0 ? 'R' : 'L';
+          const ghostSide = side === 'R' ? 'L' : 'R';
+          const c = w.data.color;
+          return (
+            <>
+              <div id={w.id} class="row" style="min-height:900px">
+                <div class:list={[ghostSide, 'ghost']} aria-hidden="true">
+                  <div class="nm mono" style={`color:transparent;-webkit-text-stroke:1.5px ${c}55`}>{w.data.branch}</div>
+                </div>
+                <div class="rail">
+                  <div class="draw" />
+                  <div class="pop dot" style={`background:${c}`} />
+                  <div class:list={['cx', side === 'R' ? 'toR' : 'toL']} style={`background:${c}`} />
+                  <div class:list={['lane', side, { open: w.data.status === 'open' }]} style={`background:${c}`} />
+                </div>
+                <div class:list={[side, 'pad-card']}>
+                  <p class:list={['mono', 'rv', 'checkout', { right: side === 'L' }]} style={`color:${c}`}>
+                    $ git checkout -b {w.data.branch}
+                  </p>
+                  <article class="wcard rv" style={`border-color:${c}66`}>
+                    <WorkArt art={w.data.art} color={c} />
+                    <div class="wbody">
+                      <h3>{w.data.title}</h3>
+                      <p class="body">{w.data.summary}</p>
+                      <div class="commits" style={`border-color:${c}`}>
+                        {w.data.commits.map((cm) => (
+                          <div>
+                            <span class="mono hash" style={`color:${c}`}>{cm.hash}</span>
+                            {cm.tag && <span class="mono tag" style={`background:${c}`}>tag: {cm.tag}</span>}
+                            <br />
+                            {cm.message}
+                          </div>
+                        ))}
+                        {w.data.status === 'open' && <div class="mono open">● branch 還開著，持續 push 中</div>}
+                      </div>
+                      <div class="foot mono">
+                        {w.data.stack.map((s) => <span class="pill">{s}</span>)}
+                        {w.data.link && (
+                          <a href={w.data.link.href} style={`color:${c}`}>
+                            {w.data.link.label} ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+              {w.data.status === 'merged' && (
+                <div class="row" style="min-height:180px">
+                  <div class:list={[side === 'R' ? 'L' : 'R', 'merge-note']}>
+                    <span class="mono rv">
+                      Merge branch <span style={`color:${c}`}>'{w.data.branch}'</span> into main
+                    </span>
+                  </div>
+                  <div class="rail">
+                    <div class="draw" />
+                    <div class:list={['lane', side, 'end']} style={`background:${c}`} />
+                    <div class:list={['cx', side === 'R' ? 'toR' : 'toL', 'back']} style={`background:${c}`} />
+                    <div class="pop dot ring" style={`border-color:${c}`} />
+                  </div>
+                </div>
+              )}
+            </>
+          );
+        })
+      }
+
+      <div class="row" style="min-height:300px">
+        <div class="rail"><div class="draw"></div><div class="pop dot hollow"></div></div>
+        <div class="R rv pad">
+          <p class="mono y">commit c0ffee1</p>
+          <h2>chore: 我的工具箱</h2>
+          <div class="tools mono">
+            {tools.map(([t, bg]) => <span style={`background:${bg}`}>{t}</span>)}
+            <span class="outline">ESP32</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="head" class="row" style="min-height:560px">
+        <div class="rail"><div class="draw short"></div><div class="pulse"></div></div>
+        <div class="R rv pad head">
+          <p class="mono"><span class="headtag">HEAD → main</span> <span class="dim">你在這裡</span></p>
+          <h2 class="big">下一個 commit，<br /><span class="g">一起寫？</span></h2>
+          <div class="cta">
+            <a href="/hire" class="btn-g">Open a pull request ↗</a>
+            <a href="https://github.com/dennis20021202" class="btn-o mono">git clone github.com/dennis20021202</a>
+          </div>
+          <p class="mono dim contact"><a href={`mailto:${contactEmail}`}>{contactEmail}</a> · <a href={linkedin}>LinkedIn</a></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mono">
+      <span>© 2026 趙德穎 Dennis Chao</span><span>git commit -m "built by hand · 台灣"</span>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .gl { --bg: #0a0e1a; --fg: #e8e6e1; --dim: #9ba3b8; --g: #5be49b; background: var(--bg); color: var(--fg); min-height: 100svh; overflow-x: clip; padding: 0 clamp(16px, 3vw, 48px); }
+  .g { color: var(--g); }
+  .y { color: #f5c451; font-size: 14px; margin: 0; }
+  .dim { color: var(--dim); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 14px; max-width: 1240px; margin: 0 auto; }
+  .left { display: flex; gap: 16px; align-items: center; }
+  .back { text-decoration: none; padding: 10px 14px; border: 1.5px solid #2a3550; border-radius: 999px; }
+  .back:hover { border-color: var(--g); }
+  .top nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .top nav a { padding: 12px; text-decoration: none; }
+  .top nav a:hover { color: var(--g); }
+
+  .intro { max-width: 1240px; margin: 0 auto; padding: 96px 0 80px; text-align: center; }
+  .cmd { margin: 0; display: flex; justify-content: center; font-size: clamp(13px, 1.4vw, 17px); color: var(--dim); }
+  .typed { display: inline-block; width: 38ch; max-width: 100%; overflow: hidden; white-space: nowrap; text-align: left; }
+  h1 { margin: 48px 0 0; font-weight: 900; line-height: 0.9; letter-spacing: -0.03em; }
+  .zh { display: block; font-size: clamp(96px, 16vw, 230px); }
+  .en { display: block; margin-top: 12px; font-weight: 700; font-size: clamp(36px, 6vw, 84px); color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+  .lede { margin: 48px auto 0; max-width: 620px; font-size: 20px; line-height: 1.75; color: #c3c8d4; }
+  .hint { margin: 64px 0 0; font-size: 13px; color: var(--dim); }
+
+  .graph { max-width: 1240px; margin: 0 auto; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); position: relative; }
+  .rail { position: relative; grid-column: 2; grid-row: 1; }
+  .L { grid-column: 1; grid-row: 1; }
+  .R { grid-column: 3; grid-row: 1; }
+  .draw { position: absolute; left: calc(50% - 2px); top: 0; bottom: 0; width: 4px; background: var(--fg); transform-origin: 50% 0; }
+  .draw.short { bottom: auto; height: 60px; }
+  .dot { position: absolute; left: calc(50% - 13px); top: 40px; width: 26px; height: 26px; border-radius: 50%; }
+  .hollow { background: var(--bg); border: 4px solid var(--fg); }
+  .ring { left: calc(50% - 15px); top: 38px; width: 30px; height: 30px; background: var(--bg); border: 4px solid; }
+  .cx { position: absolute; top: 51px; width: 44px; height: 4px; }
+  .lane { position: absolute; top: 51px; bottom: 0; width: 4px; transform-origin: 50% 0; }
+  .lane.R { left: calc(50% + 40px); }
+  .lane.L { right: calc(50% + 40px); }
+  .lane.end { top: 0; bottom: auto; height: 55px; }
+  .lane.open { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .toR { left: 50%; transform-origin: 0 50%; }
+  .toL { right: 50%; transform-origin: 100% 50%; }
+  .toR.back { transform-origin: 100% 50%; }
+  .toL.back { transform-origin: 0 50%; }
+  .pulse { position: absolute; left: calc(50% - 16px); top: 52px; width: 32px; height: 32px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 0 rgba(91, 228, 155, 0.6); }
+
+  .pad { padding: 28px 0 72px 24px; }
+  .R.pad-card { padding: 24px 0 80px 24px; }
+  .L.pad-card { padding: 24px 24px 80px 0; }
+  h2 { margin: 14px 0 0; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.02em; }
+  .body { margin: 12px 0 0; max-width: 520px; font-size: 17px; line-height: 1.75; color: #c3c8d4; }
+  .tagy { padding: 3px 8px; border: 1px solid #f5c451; border-radius: 6px; }
+  .checkout { margin: 0 0 16px; font-size: 14px; }
+  .checkout.right { text-align: right; }
+  .wcard { background: #0f1626; border: 1.5px solid; border-radius: 24px; overflow: hidden; }
+  .wbody { padding: 28px; }
+  h3 { margin: 0; font-size: 34px; letter-spacing: -0.02em; }
+  .commits { margin-top: 24px; border-left: 3px solid; padding-left: 20px; display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.5; }
+  .hash { font-size: 13px; }
+  .tag { margin-left: 6px; font-size: 12px; padding: 2px 8px; color: var(--bg); border-radius: 6px; }
+  .open { font-size: 13px; color: var(--dim); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 24px; font-size: 13px; color: var(--dim); }
+  .pill { padding: 6px 10px; border: 1px solid #2a3550; border-radius: 8px; }
+  .foot a { margin-left: auto; padding: 10px 0; text-decoration: none; }
+  .ghost { position: relative; overflow: hidden; }
+  .nm { position: absolute; top: 160px; writing-mode: vertical-rl; font-weight: 700; font-size: 80px; white-space: nowrap; }
+  .L.ghost .nm { right: 24px; }
+  .R.ghost .nm { left: 24px; }
+  .merge-note { display: flex; padding: 34px 24px 0; font-size: 14px; color: var(--dim); }
+  .L.merge-note { justify-content: flex-end; text-align: right; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; font-size: 15px; }
+  .tools span { padding: 10px 16px; color: var(--bg); border-radius: 10px; }
+  .tools .outline { color: var(--fg); border: 1.5px solid var(--fg); }
+  .headtag { padding: 4px 10px; background: var(--g); color: var(--bg); border-radius: 6px; font-weight: 700; }
+  .big { margin-top: 28px; font-weight: 900; font-size: clamp(44px, 4.6vw, 72px); line-height: 1.1; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .btn-g { padding: 16px 26px; background: var(--g); color: var(--bg); border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .btn-o { padding: 16px 22px; border: 1.5px solid #2a3550; border-radius: 12px; font-size: 14px; text-decoration: none; }
+  .btn-o:hover { border-color: var(--g); }
+  .contact { margin: 20px 0 0; font-size: 13px; }
+  .contact a { color: inherit; }
+  footer { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding: 24px 0 96px; border-top: 1px solid #1a2133; font-size: 13px; color: var(--dim); }
+  .hud { display: none; }
+
+  @media (max-width: 820px) {
+    .row { grid-template-columns: 56px minmax(0, 1fr); }
+    .rail { grid-column: 1; }
+    .L, .R { grid-column: 2; }
+    .cx, .lane, .ghost, .merge-note { display: none; }
+    .L.pad-card { padding: 24px 0 80px 16px; }
+    .checkout.right { text-align: left; }
+  }
+
+  @keyframes dy { from { transform: scaleY(0); } }
+  @keyframes dx { from { transform: scaleX(0); } }
+  @keyframes pop { from { transform: scale(0); } }
+  @keyframes upk { from { opacity: 0; transform: translateY(50px); } }
+  @keyframes nm { from { transform: translateY(20%); } to { transform: translateY(-20%); } }
+  @keyframes pg { from { transform: scaleX(0); } }
+  @keyframes type { from { width: 0; } }
+  @keyframes pulse { to { box-shadow: 0 0 0 28px rgba(91, 228, 155, 0); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .typed { animation: type 2.2s steps(38) 0.3s both; }
+    .pulse { animation: pulse 1.6s ease-out infinite; }
+    @supports (animation-timeline: view()) {
+      .draw, .lane { animation: dy linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+      .cx { animation: dx linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+      .pop { animation: pop linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+      .rv { animation: upk linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      .nm { animation: nm linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+      .hud {
+        display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30; gap: 16px; align-items: center;
+        padding: 12px 18px; background: rgba(10, 14, 26, 0.88); border: 1px solid #222a3d; border-radius: 12px; font-size: 13px; color: var(--dim);
+      }
+      .hud .bar { flex: 1; height: 8px; background: #1a2133; border-radius: 4px; overflow: hidden; }
+      .hud .bar span { display: block; height: 100%; background: var(--g); transform-origin: 0 50%; animation: pg linear both; animation-timeline: scroll(root); }
+      .hud .on { color: var(--g); white-space: nowrap; }
+    }
+  }
+</style>
