@@ -1,0 +1,159 @@
+---
+/** Template demo: marketplace / shop. All products are sample content. */
+const cats = ['全部', '居家', '植物', '文具', '包袋'];
+const products = [
+  { name: '手作陶杯', seller: '土與火工作室', price: 680, cat: '居家', shape: 'mug', bg: '#F2E3D0', c: '#C4622D' },
+  { name: '龜背芋小盆', seller: '綠手指', price: 450, cat: '植物', shape: 'plant', bg: '#E1EBDD', c: '#3E7C4A' },
+  { name: '黃銅檯燈', seller: '舊物所', price: 2200, cat: '居家', shape: 'lamp', bg: '#F3EBD6', c: '#B8892B' },
+  { name: '帆布托特包', seller: '日常布', price: 890, cat: '包袋', shape: 'bag', bg: '#E4E6EE', c: '#3B4A7A' },
+  { name: '點點筆記本', seller: '紙上行', price: 220, cat: '文具', shape: 'book', bg: '#F6E2E2', c: '#C0485A' },
+  { name: '多肉三入組', seller: '綠手指', price: 360, cat: '植物', shape: 'plant', bg: '#E8EFD9', c: '#6B8E3A' },
+  { name: '木頭筆筒', seller: '木與木', price: 420, cat: '文具', shape: 'mug', bg: '#EFE4D6', c: '#8A5A34' },
+  { name: '皮革零錢包', seller: '舊物所', price: 760, cat: '包袋', shape: 'bag', bg: '#EFE0D3', c: '#7A3F22' },
+];
+---
+
+<div class="shop" data-shop>
+  <header class="head">
+    <span class="logo">拾物<b>市集</b></span>
+    <label class="search"><span class="sr-only">搜尋商品</span><input type="search" placeholder="搜尋商品、店家…" /></label>
+    <span class="acts">
+      <a href="#">登入</a>
+      <button type="button" class="cart" aria-label="購物車">購物車 <span data-count>0</span></button>
+    </span>
+  </header>
+
+  <section class="banner">
+    <div>
+      <p class="k">本週主題</p>
+      <h1>讓家裡多一點<br />手作的溫度</h1>
+      <a href="#list" class="shopnow">逛逛看 →</a>
+    </div>
+    <div class="stack" aria-hidden="true"><span style="background:#C4622D"></span><span style="background:#3E7C4A"></span><span style="background:#B8892B"></span></div>
+  </section>
+
+  <div id="list" class="body">
+    <aside class="filters">
+      <p class="ft">分類</p>
+      <div class="cats">
+        {cats.map((c, i) => <button type="button" class:list={['cat', { on: i === 0 }]} data-cat={c}>{c}</button>)}
+      </div>
+      <p class="ft">價格</p>
+      <label class="chk"><input type="checkbox" /> NT$ 500 以下</label>
+      <label class="chk"><input type="checkbox" /> NT$ 500 – 1,000</label>
+      <label class="chk"><input type="checkbox" /> NT$ 1,000 以上</label>
+      <p class="ft">狀態</p>
+      <label class="chk"><input type="checkbox" checked /> 現貨</label>
+      <label class="chk"><input type="checkbox" /> 預購</label>
+    </aside>
+
+    <div class="grid">
+      {
+        products.map((p) => (
+          <article class="prod" data-item={p.cat}>
+            <div class="thumb" style={`background:${p.bg}`} aria-hidden="true">
+              <div class:list={['shape', p.shape]} style={`--c:${p.c}`} />
+            </div>
+            <p class="seller">{p.seller}</p>
+            <h3>{p.name}</h3>
+            <div class="buy">
+              <span class="price">NT$ {p.price.toLocaleString('en-US')}</span>
+              <button type="button" class="add" data-add aria-label={`把${p.name}加入購物車`}>＋</button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+  <footer class="foot">© 拾物市集 · 示範網站</footer>
+</div>
+
+<style>
+  .shop { container-type: inline-size; background: #fff; color: #1a1a1a; font-family: 'Noto Sans TC', sans-serif; }
+  .head { display: flex; align-items: center; gap: 20px; padding: 18px 4%; border-bottom: 1px solid #eee; }
+  .logo { font-size: 22px; font-weight: 900; white-space: nowrap; }
+  .logo b { color: #1f8a5b; }
+  .search { flex: 1; }
+  .search input { width: 100%; font: inherit; padding: 12px 18px; border: 1.5px solid #ddd; border-radius: 999px; background: #f7f7f7; }
+  .acts { display: flex; align-items: center; gap: 16px; font-size: 14px; white-space: nowrap; }
+  .acts a { color: inherit; text-decoration: none; }
+  .cart { font: inherit; font-size: 14px; padding: 10px 16px; border: none; border-radius: 999px; background: #1a1a1a; color: #fff; cursor: pointer; }
+  .cart span { display: inline-block; min-width: 22px; padding: 1px 6px; margin-left: 4px; border-radius: 999px; background: #1f8a5b; }
+  .cart.bump span { animation: bump 0.4s; }
+  @keyframes bump { 50% { transform: scale(1.5); } }
+  .banner { margin: 24px 4%; padding: 44px 48px; border-radius: 22px; background: #e9f3ee; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .k { margin: 0; font-size: 13px; font-weight: 700; color: #1f8a5b; }
+  h1 { margin: 10px 0 0; font-size: clamp(30px, 4cqw, 46px); line-height: 1.25; }
+  .shopnow { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: #1f8a5b; color: #fff; text-decoration: none; font-weight: 700; }
+  .stack { position: relative; width: 220px; height: 160px; flex: none; }
+  .stack span { position: absolute; width: 120px; height: 120px; border-radius: 24px; }
+  .stack span:nth-child(1) { left: 0; top: 30px; rotate: -10deg; }
+  .stack span:nth-child(2) { left: 60px; top: 10px; rotate: 6deg; }
+  .stack span:nth-child(3) { left: 110px; top: 40px; rotate: -3deg; border-radius: 50%; }
+  .body { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 12px 4% 60px; }
+  .ft { margin: 22px 0 10px; font-size: 13px; font-weight: 700; color: #777; }
+  .ft:first-child { margin-top: 0; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat { font: inherit; font-size: 14px; padding: 8px 14px; border: 1.5px solid #ddd; border-radius: 999px; background: #fff; cursor: pointer; }
+  .cat.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 6px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px 18px; align-content: start; }
+  .prod[hidden] { display: none; }
+  .thumb { aspect-ratio: 1; border-radius: 16px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+  .prod:hover .thumb { transform: translateY(-4px); }
+  .seller { margin: 12px 0 0; font-size: 12px; color: #888; }
+  h3 { margin: 4px 0 0; font-size: 16px; }
+  .buy { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .price { font-weight: 700; }
+  .add { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #1a1a1a; background: #fff; font-size: 18px; cursor: pointer; }
+  .add:hover { background: #1f8a5b; color: #fff; border-color: #1f8a5b; }
+  .foot { padding: 24px 4%; font-size: 13px; color: #888; border-top: 1px solid #eee; }
+  /* Drawn products */
+  .shape { position: relative; width: 44%; height: 44%; }
+  .mug { background: var(--c); border-radius: 6px 6px 22px 22px; }
+  .mug::after { content: ''; position: absolute; right: -28%; top: 20%; width: 34%; height: 44%; border: 6px solid var(--c); border-left: none; border-radius: 0 20px 20px 0; }
+  .plant { background: transparent; }
+  .plant::before { content: ''; position: absolute; left: 20%; bottom: 0; width: 60%; height: 40%; background: #c4622d; border-radius: 4px 4px 14px 14px; }
+  .plant::after { content: ''; position: absolute; left: 10%; top: 0; width: 80%; height: 64%; background: var(--c); border-radius: 50% 50% 40% 40%; }
+  .lamp::before { content: ''; position: absolute; left: 10%; top: 0; width: 80%; height: 40%; background: var(--c); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+  .lamp::after { content: ''; position: absolute; left: 46%; top: 40%; width: 8%; height: 50%; background: #333; box-shadow: 0 30px 0 10px #333; }
+  .bag { background: var(--c); border-radius: 6px 6px 14px 14px; top: 10%; }
+  .bag::after { content: ''; position: absolute; left: 25%; top: -30%; width: 50%; height: 40%; border: 5px solid var(--c); border-bottom: none; border-radius: 30px 30px 0 0; }
+  .book { background: var(--c); border-radius: 4px 10px 10px 4px; width: 36%; height: 50%; box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.15); background-image: radial-gradient(#fff 2px, transparent 2px); background-size: 12px 12px; }
+  @container (max-width: 720px) {
+    .head { flex-wrap: wrap; }
+    .search { order: 3; flex-basis: 100%; }
+    .banner { padding: 28px; }
+    .stack { display: none; }
+    .body { grid-template-columns: 1fr; }
+    .filters .chk, .filters .ft:not(:first-child) { display: none; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const shop = document.querySelector<HTMLElement>('[data-shop]');
+    if (!shop) return;
+    const count = shop.querySelector<HTMLElement>('[data-count]')!;
+    const cart = shop.querySelector<HTMLElement>('.cart')!;
+    let n = 0;
+    shop.querySelectorAll('[data-add]').forEach((b) =>
+      b.addEventListener('click', () => {
+        count.textContent = String(++n);
+        cart.classList.remove('bump');
+        void cart.offsetWidth;
+        cart.classList.add('bump');
+      }),
+    );
+    const cats = shop.querySelectorAll<HTMLButtonElement>('[data-cat]');
+    cats.forEach((c) =>
+      c.addEventListener('click', () => {
+        cats.forEach((x) => x.classList.toggle('on', x === c));
+        shop.querySelectorAll<HTMLElement>('[data-item]').forEach((p) => {
+          p.hidden = c.dataset.cat !== '全部' && p.dataset.item !== c.dataset.cat;
+        });
+      }),
+    );
+  });
+</script>

@@ -1,0 +1,164 @@
+---
+/** Template demo: AI automation dashboard (customer-email assistant). All data is sample data. */
+const mails = [
+  { id: 'm1', from: '林小姐', subject: '請問訂單什麼時候出貨？', cat: '出貨', c: '#4FB3A9', draft: '林小姐您好，您的訂單已在今天下午出貨，物流單號會在晚上寄到您的信箱。謝謝您的耐心！' },
+  { id: 'm2', from: '陳先生', subject: '商品收到有破損', cat: '客訴', c: '#FF6B5B', draft: '陳先生您好，非常抱歉讓您收到破損的商品。麻煩您回傳商品照片，我們確認後會立即替您換貨。' },
+  { id: 'm3', from: 'Alice', subject: '想詢問大量訂購', cat: '業務', c: '#7C83FD', draft: 'Alice 您好，謝謝您的詢問！請問大約需要的數量和交期？我們會請業務同仁和您聯繫報價。' },
+  { id: 'm4', from: '王先生', subject: '發票可以改統編嗎', cat: '帳務', c: '#F2B84B', draft: '王先生您好，可以的。請提供統一編號與公司抬頭，我們會在三個工作天內重新開立。' },
+];
+const steps = ['收信', 'AI 分類', '產生草稿', '你確認', '寄出'];
+---
+
+<div class="ai" data-ai>
+  <aside class="side">
+    <span class="logo">◆ 信件小幫手</span>
+    <a class="on">收件匣</a><a>已處理</a><a>規則設定</a><a>串接</a>
+    <p class="note">示範資料</p>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <h1>今天的信件</h1>
+      <span class="live"><span class="pulse"></span>自動處理中</span>
+    </div>
+
+    <div class="flow" aria-label="處理流程">
+      {
+        steps.map((s, i) => (
+          <>
+            <div class:list={['node', { me: s === '你確認' }]}>
+              <span class="n">{i + 1}</span>
+              {s}
+            </div>
+            {i < steps.length - 1 && (
+              <div class="pipe" aria-hidden="true">
+                <span class="packet" style={`animation-delay:${i * 0.45}s`} />
+              </div>
+            )}
+          </>
+        ))
+      }
+    </div>
+
+    <div class="stats">
+      <div class="st"><b data-left>4</b><span>待你確認</span></div>
+      <div class="st"><b>4</b><span>今天收到</span></div>
+      <div class="st"><b>4 類</b><span>自動分類</span></div>
+    </div>
+
+    <div class="split">
+      <ul class="list">
+        {
+          mails.map((m, i) => (
+            <li>
+              <button type="button" class:list={['mail', { sel: i === 0 }]} data-mail={m.id}>
+                <span class="tag" style={`background:${m.c}`}>{m.cat}</span>
+                <span class="who">{m.from}</span>
+                <span class="sub">{m.subject}</span>
+                <span class="state" data-state>待確認</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="detail">
+        {
+          mails.map((m, i) => (
+            <div class="pane" data-pane={m.id} hidden={i !== 0}>
+              <p class="lbl">來信 · {m.from}</p>
+              <p class="subj">{m.subject}</p>
+              <p class="lbl">AI 草稿</p>
+              <div class="draft">{m.draft}</div>
+              <div class="btns">
+                <button type="button" class="ok" data-approve={m.id}>核准寄出</button>
+                <button type="button" class="edit">修改</button>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+</div>
+
+<style>
+  .ai { container-type: inline-size; display: grid; grid-template-columns: 220px 1fr; min-height: 100%; background: #f5f6fa; color: #1b1e2b; font-family: 'Noto Sans TC', sans-serif; }
+  .side { background: #1b1e2b; color: #c9cde0; padding: 26px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .logo { color: #fff; font-weight: 900; font-size: 18px; margin-bottom: 20px; }
+  .side a { padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+  .side a.on { background: #2e3350; color: #fff; }
+  .note { margin-top: auto; font-size: 12px; color: #7a80a0; }
+  .main { padding: 28px 4%; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { margin: 0; font-size: 28px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 14px; background: #e6f6ef; color: #1f8a5b; border-radius: 999px; font-weight: 700; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #1f8a5b; }
+  .flow { display: flex; align-items: center; margin-top: 24px; padding: 20px; background: #fff; border-radius: 16px; overflow-x: auto; }
+  .node { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1.5px solid #dde0ec; border-radius: 12px; font-size: 14px; font-weight: 700; }
+  .node.me { border-color: #7c83fd; background: #eef0ff; }
+  .n { width: 22px; height: 22px; border-radius: 50%; background: #1b1e2b; color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .pipe { position: relative; flex: 1; min-width: 28px; height: 3px; background: #dde0ec; margin: 0 6px; }
+  .packet { position: absolute; top: -4px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #7c83fd; opacity: 0; }
+  @keyframes travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 11px); opacity: 0; } }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .packet { animation: travel 2.2s ease-in-out infinite; }
+    .pulse { animation: pulse 1.2s ease-in-out infinite; }
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .st { background: #fff; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+  .st b { font-size: 30px; }
+  .st span { font-size: 13px; color: #6b7090; }
+  .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; margin-top: 18px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .mail { width: 100%; text-align: left; font: inherit; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'tag who state' 'sub sub sub'; gap: 6px 10px; align-items: center; padding: 14px 16px; background: #fff; border: 1.5px solid transparent; border-radius: 14px; cursor: pointer; color: inherit; }
+  .mail.sel { border-color: #7c83fd; }
+  .tag { grid-area: tag; padding: 3px 10px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 700; }
+  .who { grid-area: who; font-weight: 700; font-size: 14px; }
+  .sub { grid-area: sub; font-size: 14px; color: #4b5070; }
+  .state { grid-area: state; font-size: 12px; color: #b07d10; }
+  .state.done { color: #1f8a5b; }
+  .detail { background: #fff; border-radius: 16px; padding: 22px; }
+  .lbl { margin: 0; font-size: 12px; color: #6b7090; font-weight: 700; }
+  .subj { margin: 6px 0 18px; font-size: 18px; font-weight: 700; }
+  .draft { padding: 16px; border-radius: 12px; background: #f5f6fa; line-height: 1.8; font-size: 15px; margin-top: 8px; }
+  .btns { display: flex; gap: 10px; margin-top: 16px; }
+  .btns button { font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 12px; cursor: pointer; }
+  .ok { border: none; background: #1b1e2b; color: #fff; }
+  .ok[disabled] { background: #1f8a5b; cursor: default; }
+  .edit { border: 1.5px solid #dde0ec; background: #fff; }
+  @container (max-width: 760px) {
+    .ai { grid-template-columns: 1fr; }
+    .side { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px; }
+    .logo { margin: 0 12px 0 0; }
+    .note { display: none; }
+    .split { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-ai]');
+    if (!root) return;
+    const mails = root.querySelectorAll<HTMLButtonElement>('[data-mail]');
+    const left = root.querySelector<HTMLElement>('[data-left]')!;
+    mails.forEach((m) =>
+      m.addEventListener('click', () => {
+        mails.forEach((x) => x.classList.toggle('sel', x === m));
+        root.querySelectorAll<HTMLElement>('[data-pane]').forEach((p) => (p.hidden = p.dataset.pane !== m.dataset.mail));
+      }),
+    );
+    root.querySelectorAll<HTMLButtonElement>('[data-approve]').forEach((b) =>
+      b.addEventListener('click', () => {
+        b.disabled = true;
+        b.textContent = '已寄出 ✓';
+        const state = root.querySelector(`[data-mail="${b.dataset.approve}"] [data-state]`);
+        if (state) {
+          state.textContent = '已寄出';
+          state.classList.add('done');
+        }
+        left.textContent = String(Math.max(0, Number(left.textContent) - 1));
+      }),
+    );
+  });
+</script>

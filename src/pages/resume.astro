@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import TopBar from '../components/TopBar.astro';
+import { contactEmail } from '../data/pricing';
+
+const projects = [
+  {
+    title: 'Creature Quarter',
+    meta: '2026 · 全端 · 已上線',
+    body: '特殊寵物交易平台，網頁版和 App 一手包辦，共用同一套 /v1 API。約半年從零做到上線，已有真實使用者。',
+    stack: ['TypeScript', 'Dart', 'AWS'],
+  },
+  {
+    title: 'AIChannel',
+    meta: '2026 · 開發中',
+    body: '自己的 MCP server，讓多個 AI 共用專案、決策、文件和收件匣，並整合 AWS 花費監控。',
+    stack: ['MCP', 'AWS'],
+  },
+  {
+    title: '走路養成寵物 iOS 遊戲',
+    meta: 'Side project · 開發中',
+    body: '用原生 Swift 寫的遊戲，玩家靠走路把寵物養大。',
+    stack: ['Swift', 'iOS'],
+  },
+];
+
+const skills = [
+  { group: '網頁 / 後端', items: [['TypeScript', 'var(--blue)', '#fff'], ['API 設計']] },
+  { group: '行動裝置', items: [['Dart', 'var(--lime)'], ['Swift', 'var(--orange)']] },
+  { group: '雲端 / 工具', items: [['AWS'], ['MCP'], ['ESP32']] },
+];
+---
+
+<Base title="履歷" description="趙德穎 Dennis Chao 的履歷：軟體工程師，全端開發、App 與 AI 工具。">
+  <div class="wrap page">
+    <div class="no-print"><TopBar label="RESUME · 履歷" /></div>
+
+    <section class="hero a-up">
+      <div>
+        <p class="eyebrow">軟體工程師 · 台灣</p>
+        <h1>趙德穎</h1>
+        <p class="mono en">Dennis Chao</p>
+      </div>
+      <div class="actions no-print">
+        <button type="button" class="btn3d blue" data-print>存成 PDF ↓</button>
+        <a href={`mailto:${contactEmail}`} class="btn3d">{contactEmail}</a>
+        <a href="https://github.com/dennis20021202" class="btn3d lime">GitHub ↗</a>
+      </div>
+    </section>
+
+    <div class="cols">
+      <div class="main">
+        <section class="a-up" style="animation-delay:.1s">
+          <h2>工作經歷</h2>
+          <div class="job">
+            <div class="line" aria-hidden="true"></div>
+            <div class="node" aria-hidden="true"></div>
+            <p class="mono when">2026 – 現在</p>
+            <h3>軟體工程師 · [公司名稱]</h3>
+            <p class="body">[這份工作負責的內容，兩三句就好]</p>
+          </div>
+        </section>
+
+        <section class="a-up" style="animation-delay:.2s">
+          <h2>個人專案</h2>
+          <div class="projects">
+            {
+              projects.map((p) => (
+                <article class="card proj">
+                  <div class="proj-head">
+                    <h3>{p.title}</h3>
+                    <span class="mono when">{p.meta}</span>
+                  </div>
+                  <p class="body">{p.body}</p>
+                  <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section class="a-up" style="animation-delay:.15s">
+          <h2>技能</h2>
+          {
+            skills.map((g) => (
+              <div class="skill">
+                <p class="mono when">{g.group}</p>
+                <div class="chips">
+                  {g.items.map(([name, bg, fg]) => (
+                    <span class="chip" style={bg ? `background:${bg};color:${fg ?? 'var(--ink)'}` : ''}>{name}</span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </section>
+        <section class="a-up" style="animation-delay:.25s">
+          <h2>學歷</h2>
+          <p class="strong">[學校名稱]</p>
+          <p class="when">[科系] · [畢業年份]</p>
+        </section>
+        <section class="a-up" style="animation-delay:.35s">
+          <h2>語言</h2>
+          <p class="body">中文（母語）<br />英文（[程度]）</p>
+        </section>
+        <a href="/hire" class="btn3d lime no-print a-up" style="animation-delay:.45s;align-self:flex-start">想找我接案？ →</a>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-bottom: 80px; }
+  .hero {
+    display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between;
+    margin-top: 40px; padding-bottom: 40px; border-bottom: 3px solid var(--ink);
+  }
+  h1 { margin: 12px 0 0; font-size: clamp(64px, 9vw, 120px); line-height: 0.95; font-weight: 900; letter-spacing: -0.03em; }
+  .en { margin: 10px 0 0; font-size: 22px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 56px; margin-top: 48px; }
+  .main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 48px; }
+  .side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+  h2 { margin: 0 0 22px; font-size: 26px; }
+  h3 { margin: 6px 0 0; font-size: 22px; }
+  .when { margin: 0; font-size: 13px; color: var(--muted-2); }
+  .body { margin: 10px 0 0; font-size: 16px; line-height: 1.75; color: var(--muted); }
+  .strong { margin: 0; font-size: 17px; font-weight: 700; }
+  .job { position: relative; padding-left: 32px; }
+  .line { position: absolute; left: 7px; top: 8px; bottom: 0; width: 3px; background: var(--ink); transform-origin: 50% 0; }
+  .node { position: absolute; left: 0; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); border: 3px solid var(--ink); }
+  .projects { display: flex; flex-direction: column; gap: 16px; }
+  .proj { padding: 24px; }
+  .proj-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: baseline; }
+  .proj-head h3 { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .skill + .skill { margin-top: 16px; }
+  .skill .chips { margin-top: 8px; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: no-preference) { .line { animation: grow 1.2s ease-out 0.3s both; } }
+  @media print {
+    .no-print { display: none !important; }
+    .card { box-shadow: none; }
+    :global(body) { background: #fff !important; }
+    .page { padding: 0; }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  });
+</script>

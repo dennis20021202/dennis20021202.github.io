@@ -1,0 +1,42 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Background behind the page, so the page transition never flashes the wrong colour */
+  bg?: string;
+}
+
+const {
+  title,
+  description = '趙德穎 Dennis Chao，軟體工程師。作品、履歷，以及網站與 App 接案。',
+  bg = 'var(--paper)',
+} = Astro.props;
+const fullTitle = title === '趙德穎 Dennis Chao' ? title : `${title} · 趙德穎 Dennis Chao`;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body style={`background:${bg}`}>
+    <slot />
+  </body>
+</html>

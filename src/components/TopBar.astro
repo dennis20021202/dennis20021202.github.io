@@ -1,0 +1,34 @@
+---
+/** Small header shared by the inner pages: back to the lobby on the left, page label on the right. */
+interface Props {
+  label: string;
+  dark?: boolean;
+}
+const { label, dark = false } = Astro.props;
+---
+
+<header class:list={['topbar', { dark }]}>
+  <a href="/lobby" class="btn3d small">← 回大廳</a>
+  <span class="mono">{label}</span>
+</header>
+
+<style>
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    font-size: 14px;
+  }
+  .dark .btn3d {
+    background: transparent;
+    color: #e8e6e1;
+    border-color: #2a3550;
+    box-shadow: none;
+  }
+  .dark .btn3d:hover {
+    border-color: #5be49b;
+  }
+</style>
